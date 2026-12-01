@@ -1,14 +1,20 @@
 // Переключение вкладок
 function showTab(tabName) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.control-panel > div').forEach(div => div.classList.add('hidden'));
-    
+    // Убираем активный класс у всех кнопок
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(btn => btn.classList.remove('active'));
+
+    // Скрываем обе секции
+    document.getElementById('route-section').classList.add('hidden');
+    document.getElementById('checkin-section').classList.add('hidden');
+
+    // Показываем нужную секцию и делаем кнопку активной
     if (tabName === 'route') {
-        document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
         document.getElementById('route-section').classList.remove('hidden');
+        tabs[0].classList.add('active');
     } else {
-        document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
         document.getElementById('checkin-section').classList.remove('hidden');
+        tabs[1].classList.add('active');
     }
 }
 
@@ -33,13 +39,19 @@ buildBtn.addEventListener('click', function() {
     const resultBox = document.getElementById('resultBox');
     const resultText = document.getElementById('resultText');
 
+    if (isNaN(distance) || distance <= 0) {
+        alert("Ошибка: Введите положительное число.");
+        return;
+    }
+
     // Тест 2: Граничное значение (больше 150)
     if (distance > 150) {
         alert("Ошибка: Максимальная дистанция 150 км (согласно ТЗ).");
         return;
     }
+    
     // Тест 1: Успешное построение
-    const calories = Math.round(6.8 * 70 * (distance / 15)); // Имитация
+    const calories = Math.round(6.8 * 70 * (distance / 15)); 
     resultText.innerHTML = `Дистанция: <b>${distance} км</b><br>Ожидаемый расход: <b>~${calories} ккал</b>`;
     resultBox.classList.remove('hidden');
 });
@@ -65,7 +77,6 @@ document.getElementById('confirmBtn').addEventListener('click', function() {
     if (distance <= 500 && timeLeft <= 30) {
         checkinText.innerHTML = "<b>Статус: Confirmed</b><br>Клиент получил Push-уведомление «Гид на месте»";
     } else {
-        // Имитация других ошибок (не из таблицы, но полезно)
         alert("Вы находитесь слишком далеко от точки сбора (макс 500 м) или до тура больше 30 минут.");
         checkinText.innerHTML = "Статус: Ожидание";
     }
