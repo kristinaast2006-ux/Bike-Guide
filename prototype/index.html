@@ -19,13 +19,13 @@
                 <button class="tab-btn" onclick="showTab('checkin')">Smart Check-in</button>
             </div>
 
-            <!-- Секция 1: Маршрут (Тесты 1, 2, 3) -->
+            <!-- Секция 1: Маршрут -->
             <div id="route-section">
                 <h2>Построить маршрут</h2>
                 <label for="distance">Дистанция (км):</label>
                 <input type="number" id="distance" placeholder="Например, 15" step="any">
                 
-                <button id="buildBtn">Построить маршрут</button>
+                <button id="buildBtn" class="action-btn">Построить маршрут</button>
                 
                 <div id="resultBox" class="hidden">
                     <h3>Маршрут готов!</h3>
@@ -33,7 +33,7 @@
                 </div>
             </div>
 
-            <!-- Секция 2: Check-in (Тесты 4, 5) -->
+            <!-- Секция 2: Check-in (по умолчанию скрыта) -->
             <div id="checkin-section" class="hidden">
                 <h2>Smart Check-in</h2>
                 <label>Расстояние до точки сбора (м):</label>
@@ -43,11 +43,11 @@
                 <input type="number" id="checkinTime" value="25">
 
                 <label style="display: flex; align-items: center; margin-top: 10px;">
-                    <input type="checkbox" id="gpsToggle" checked style="width: auto; margin-right: 10px;"> 
+                    <input type="checkbox" id="gpsToggle" checked style="width: auto; margin-right: 10px; margin-bottom: 0;"> 
                     GPS включен
                 </label>
 
-                <button id="confirmBtn">Подтвердить Check-in</button>
+                <button id="confirmBtn" class="action-btn">Подтвердить Check-in</button>
 
                 <div id="checkinResult" class="hidden">
                     <h3>Статус бронирования:</h3>
